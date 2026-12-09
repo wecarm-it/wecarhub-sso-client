@@ -11,7 +11,7 @@ composer 를 쓰는 서비스:
 ```json
 {
     "repositories": [
-        { "type": "vcs", "url": "git@github.com:wecarm-it/wecarhub-sso-client.git" }
+        { "type": "vcs", "url": "https://github.com/wecarm-it/wecarhub-sso-client.git", "no-api": true }
     ],
     "require": {
         "wecar/hub-sso-client": "^2.0"
@@ -19,7 +19,7 @@ composer 를 쓰는 서비스:
 }
 ```
 
-비공개 저장소라 서버에 읽기 전용 deploy key 가 필요하다(허브 문서 3.1 참고).
+비공개 저장소라 서버에 이 저장소를 읽을 수 있는 git https 인증이 필요하다(조직 정책상 deploy key 는 쓸 수 없다 — 허브 문서 3.1 참고).
 
 composer 를 쓰지 않는 서비스: 태그를 내려받아 둔 뒤 `require '/경로/wecarhub-sso-client/autoload.php';`
 
