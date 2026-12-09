@@ -3,7 +3,7 @@
 /*
  * 위카 허브 SSO 연동 설정 (wecar/hub-sso-client Laravel 어댑터).
  * php artisan vendor:publish --tag=hub-sso-config 로 config/hub-sso.php 에 복사해 고칠 수 있다.
- * 값은 허브 관리자에게 받는다 (docs/sso-integration.md 2장).
+ * 값은 허브 관리자에게 받는다 (README 「붙이는 순서」).
  */
 
 return [
