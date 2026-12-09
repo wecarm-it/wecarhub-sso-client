@@ -1,0 +1,33 @@
+{
+    "name": "wecar/hub-sso-client",
+    "description": "위카 허브 SSO(OIDC) 연동 서비스용 클라이언트 — authorization code + PKCE, id_token(RS256) 검증, account_id 추출, 계정 연결 확인 엔드포인트(HMAC 서명 검증)",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": ">=7.3",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-openssl": "*"
+    },
+    "suggest": {
+        "illuminate/support": "Laravel 어댑터(Wecar\\HubSso\\Laravel\\*)를 쓸 때 (Laravel 10~13)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Wecar\\HubSso\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Wecar\\HubSso\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Wecar\\HubSso\\Laravel\\HubSsoServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  패키지 단독 테스트 (PHPUnit 9.x / 10+ 공용 설정).
+  허브 저장소에서:  vendor/bin/phpunit -c packages/hub-sso-client/phpunit.xml.dist
+  PHP 7.3 에서:     php phpunit-9.phar -c phpunit.xml.dist
+-->
+<phpunit bootstrap="tests/bootstrap.php" colors="true" cacheResult="false">
+    <testsuites>
+        <testsuite name="hub-sso-client">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

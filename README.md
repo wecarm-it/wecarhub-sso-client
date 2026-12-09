@@ -1,0 +1,36 @@
+# wecar/hub-sso-client
+
+위카 허브 SSO(OIDC) 연동 서비스용 PHP 클라이언트. 순수 PHP(7.3 이상, 확장 `curl`·`openssl`·`json`)로 동작하고, Laravel 어댑터(`Wecar\HubSso\Laravel\*`)를 함께 담고 있다. 다른 composer 패키지에 의존하지 않는다.
+
+연동 방법 전체는 허브 저장소의 `docs/sso-integration.md` 를 본다.
+
+## 설치
+
+composer 를 쓰는 서비스:
+
+```json
+{
+    "repositories": [
+        { "type": "vcs", "url": "git@github.com:wecarm-it/wecarhub-sso-client.git" }
+    ],
+    "require": {
+        "wecar/hub-sso-client": "^2.0"
+    }
+}
+```
+
+비공개 저장소라 서버에 읽기 전용 deploy key 가 필요하다(허브 문서 3.1 참고).
+
+composer 를 쓰지 않는 서비스: 태그를 내려받아 둔 뒤 `require '/경로/wecarhub-sso-client/autoload.php';`
+
+## 버전
+
+버전은 git 태그(`v2.0.2` 형식)로 관리한다. `composer.json` 에 version 을 적지 않는다.
+
+## 확인
+
+- `php tests/smoke.php` — 서비스 서버의 PHP·확장에서 도는지 확인 (의존성 없음)
+- `sh bin/check-php73.sh` — docker 의 `php:7.3-cli` 로 전체 파일 문법 검사 + smoke
+- PHPUnit: `phpunit.xml.dist` 머리말 참고
+
+PHP 7.3 문법만 쓴다(타입 지정 속성, 화살표 함수, `??=`, 배열 안 spread, 숫자 구분자 금지).
