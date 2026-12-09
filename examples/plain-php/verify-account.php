@@ -33,7 +33,7 @@ $response = $endpoint->handle(
     function (string $loginId, string $password, array $hub): HubVerifyResult {
         // ★ 기존 로그인과 "같은 검증" — 회원 조회, 비밀번호 해시 비교, 상태·권한 검사. 새 규칙을 만들지 말 것.
         $pdo = new PDO(getenv('DB_DSN'), getenv('DB_USER'), getenv('DB_PASSWORD'));
-        $statement = $pdo->prepare('SELECT id, name, password_hash, status, level FROM members WHERE login_id = ?');
+        $statement = $pdo->prepare('SELECT id, login_id, name, password_hash, status, level FROM members WHERE login_id = ?');
         $statement->execute([$loginId]);
         $member = $statement->fetch(PDO::FETCH_ASSOC);
 
@@ -58,7 +58,8 @@ $response = $endpoint->handle(
         error_log('[hub-sso] 허브 계정 연결 확인 성공: member_id=' . $member['id'] . ' hub_sub=' . $hub['sub']);
 
         // 불변·유일한 계정 ID (기본키). 이 값이 다음부터 허브 로그인의 account_id 로 온다
-        return HubVerifyResult::success((string) $member['id'], $member['name']);
+        // 두 번째·세 번째 인자(표시 이름, 로그인 아이디)는 허브 화면 표시용 (선택). 로그인 아이디를 주면 허브가 "아이디 (이름)" 으로 보여 준다
+        return HubVerifyResult::success((string) $member['id'], $member['name'], $member['login_id']);
     }
 );
 

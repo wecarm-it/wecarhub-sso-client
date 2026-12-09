@@ -27,6 +27,10 @@ composer 를 쓰지 않는 서비스: 태그를 내려받아 둔 뒤 `require '/
 
 버전은 git 태그(`v2.0.2` 형식)로 관리한다. `composer.json` 에 version 을 적지 않는다.
 
+## 계정 확인 응답
+
+`HubVerifyResult::success($accountId, $display = null, $loginId = null)` — `$accountId` 는 토큰의 `account_id` 가 되는 내부 키(보통 기본키), `$display`(≤100자)·`$loginId`(≤255자, v2.1.0~)는 허브 연결 목록에 "로그인 아이디 (표시 이름)" 으로 보일 값이다(선택). `$loginId` 를 생략하면 허브는 직원이 입력한 아이디를 보여 준다.
+
 ## 확인
 
 - `php tests/smoke.php` — 서비스 서버의 PHP·확장에서 도는지 확인 (의존성 없음)

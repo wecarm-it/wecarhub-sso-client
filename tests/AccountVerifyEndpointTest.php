@@ -260,6 +260,27 @@ final class AccountVerifyEndpointTest extends TestCase
         }
     }
 
+    public function test_login_id_is_optional_sanitized_and_emitted_only_when_given(): void
+    {
+        $withoutLoginId = HubVerifyResult::success('1024', '홍길동');
+        $this->assertNull($withoutLoginId->getLoginId());
+        $this->assertArrayNotHasKey('login_id', $withoutLoginId->toArray());
+
+        $result = HubVerifyResult::success('1024', '홍길동', " ho\x00ng\n ");
+        $this->assertSame('hong', $result->getLoginId());
+        $this->assertSame(['ok' => true, 'account_id' => '1024', 'display' => '홍길동', 'login_id' => 'hong'], $result->toArray());
+
+        $this->assertNull(HubVerifyResult::success('1024', null, " \t ")->getLoginId());
+        $this->assertSame(['ok' => true, 'account_id' => '1024', 'login_id' => 'hong'], HubVerifyResult::success('1024', null, 'hong')->toArray());
+        $this->assertSame(255, mb_strlen((string) HubVerifyResult::success('1024', null, str_repeat('가', 300))->getLoginId()));
+
+        [$body, $headers] = $this->request();
+        $response = $this->endpoint()->handle($body, $headers, function () {
+            return HubVerifyResult::success('1024', '홍길동', 'hong');
+        });
+        $this->assertSame(['ok' => true, 'account_id' => '1024', 'display' => '홍길동', 'login_id' => 'hong'], $response->getData());
+    }
+
     public function test_result_validation(): void
     {
         $this->expectException(InvalidArgumentException::class);

@@ -20,7 +20,8 @@ use Wecar\HubSso\Exception\ConfigurationException;
  * 요청: Content-Type application/json, 본문 {"login_id","password","hub_sub","hub_email","timestamp","nonce"}
  *   헤더 X-Hub-Client-Id, X-Hub-Timestamp(유닉스 초), X-Hub-Signature: sha256=hex(HMAC-SHA256(키, timestamp + "." + 원시 본문))
  * 응답 (JSON):
- *   200 {"ok":true,"account_id":"…","display":"…"} / 200 {"ok":false,"reason":"invalid_credentials|not_allowed|inactive|locked"}
+ *   200 {"ok":true,"account_id":"…","display":"…","login_id":"…"} / 200 {"ok":false,"reason":"invalid_credentials|not_allowed|inactive|locked"}
+ *       (display·login_id 는 선택. login_id 는 HubVerifyResult::success() 세 번째 인자로 줬을 때만, v2.1.0~)
  *   400 {"ok":false,"error":"invalid_request"}       본문 형식 오류
  *   401 {"ok":false,"error":"invalid_signature"}     서명 없음·틀림, 다른 client_id
  *   401 {"ok":false,"error":"stale_request"}         시각이 허용 오차(기본 ±300초) 밖

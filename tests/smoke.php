@@ -180,6 +180,7 @@ $verifier = function (string $loginId, string $password) {
 [$body, $headers] = $verifyRequest();
 $response = $endpoint->handle($body, $headers, $verifier);
 $check('확인: 성공', $response->getStatus() === 200 && $response->getData() === ['ok' => true, 'account_id' => '1024', 'display' => '홍길동']);
+$check('확인: login_id 는 줬을 때만', HubVerifyResult::success('1024', '홍길동', " hong\n")->toArray() === ['ok' => true, 'account_id' => '1024', 'display' => '홍길동', 'login_id' => 'hong']);
 $check('확인: 응답에 비밀번호 없음', strpos($response->getBody(), 'pw-1234') === false);
 $check('확인: nonce 재사용 거부', $endpoint->handle($body, $headers, $verifier)->getStatus() === 401);
 [$body, $headers] = $verifyRequest(['password' => 'wrong']);
